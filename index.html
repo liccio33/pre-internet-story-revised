@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Pre-Internet Story</title>
+  <link rel="icon" type="image/x-icon" href="photos/favicon (4).ico">
+
+  <style>
+    /* Bookmark settings */
+    :root {
+      --bookmark-width: 120px;
+      --bookmark-height: 220px;
+      --bookmark-visible: 100px; /* Visible portion */
+      --bookmark-spacing: -16px;
+    }
+
+    /* Page */
+    html,
+    body {
+      max-width: 100%;
+      overflow-x: hidden;
+    }
+
+    body {
+      background-color: #fffcf4;
+      background-image: linear-gradient(
+        to bottom,
+        #fffcf4 0%,
+        #fffcf4 15%,
+        #faeeec 35%,
+        #f9f0df 65%,
+        #eef0f2 85%,
+        #eef0f2 100%
+      );
+      background-repeat: no-repeat;
+      font-family: 'Times New Roman', Times, serif;
+    }
+
+    p {
+      color: #464646;
+      line-height: 1.6;
+      margin-bottom: 150px;
+    }
+
+    /* Header */
+    .story-header {
+      display: grid;
+      position: relative;
+      margin-bottom: 80px;
+    }
+
+    .story-header__decoration {
+      grid-area: 1 / 1;
+      display: block;
+      position: relative;
+      top: -10px;
+      width: 100%;
+      pointer-events: none;
+    }
+
+    .story-header__content {
+      grid-area: 1 / 1;
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      min-width: 0;
+      min-height: 110px;
+      padding: 16px 30px;
+      box-sizing: border-box;
+    }
+
+    .story-header__title {
+      margin: 0;
+      width: 480px;
+      max-width: 100%;
+      line-height: 0;
+      rotate: 3deg;
+    }
+
+    .story-header__title img {
+      display: block;
+      width: 100%;
+      height: auto;
+      transform: translate(20px, -5px);
+    }
+
+    /* Fixed navigation */
+    .bookmark-nav {
+      position: fixed;
+      top: 0;
+      right: 20px;
+      z-index: 1000;
+      display: flex;
+      align-items: flex-start;
+      pointer-events: none;
+    }
+
+    .bookmark-nav__link {
+      position: relative;
+      display: block;
+      flex-shrink: 0;
+      width: var(--bookmark-width);
+      height: var(--bookmark-height);
+      color: #464646;
+      text-decoration: none;
+      pointer-events: auto;
+
+      transform: translateY(
+        calc(var(--bookmark-visible) - var(--bookmark-height))
+      );
+      transition: transform 0.3s ease, color 0.2s ease;
+    }
+
+    .bookmark-nav__link + .bookmark-nav__link {
+      margin-left: var(--bookmark-spacing);
+    }
+
+    .bookmark-nav__link img {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      display: block;
+      width: var(--bookmark-height);
+      height: var(--bookmark-width);
+      max-width: none;
+      object-fit: contain;
+      transform: translate(-50%, -50%) rotate(90deg);
+      pointer-events: none;
+    }
+
+    .bookmark-nav__link span {
+      position: absolute;
+      top: 32%;
+      left: 50%;
+      transform: translate(-50%, -50%) rotate(90deg);
+      font-family: 'Courier New', Courier, monospace;
+      font-size: 14px;
+      font-weight: bold;
+      line-height: 1;
+      white-space: nowrap;
+      pointer-events: none;
+    }
+
+    /* Reveal bookmarks */
+    @media (hover: hover) {
+      .bookmark-nav__link:hover {
+        z-index: 1;
+        transform: translateY(0);
+        color: #9a6552;
+      }
+    }
+
+    .bookmark-nav__link:focus-visible {
+      z-index: 1;
+      transform: translateY(0);
+      color: #9a6552;
+      outline: none;
+    }
+
+    .bookmark-nav__link:focus-visible span {
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    @media (hover: none) {
+      .bookmark-nav__link {
+        transform: translateY(0);
+      }
+    }
+
+    /* Section bookmarks */
+    .section-bookmark {
+      position: relative;
+      display: inline-block;
+      scroll-margin-top: 120px;
+    }
+
+    .section-bookmark img {
+      width: 250px;
+      position: relative;
+      top: 35px;
+    }
+
+    .section-bookmark span {
+      position: absolute;
+      top: 80px;
+      left: 80px;
+      transform: translateX(-50%);
+      color: #464646;
+      font-family: 'Courier New', serif;
+      font-size: 26px;
+      font-weight: bold;
+    }
+
+    #memories span {
+      top: 83px;
+    }
+
+    /* Envelope */
+    .envelope-link {
+      display: block;
+      width: max-content;
+      max-width: 100%;
+      margin: 20% auto 5%;
+      color: #464646;
+      text-decoration: none;
+    }
+
+    .envelope-link pre {
+      margin: 0;
+      padding: 16px;
+      font-family: Consolas, monospace;
+      font-size: 14px;
+      line-height: 1.2;
+      white-space: pre;
+    }
+
+    .envelope-link:hover,
+    .envelope-link:focus-visible {
+      color: #9a6552;
+      outline: none;
+    }
+
+    /* Mobile navigation */
+    @media (max-width: 600px) {
+      .story-header__content {
+        padding: 64px 16px 16px;
+      }
+
+      .story-header__title {
+        font-size: 28px;
+      }
+
+      .bookmark-nav {
+        right: 8px;
+        left: 8px;
+        justify-content: flex-end;
+        gap: 4px;
+        padding: 4px;
+        background-color: rgb(255, 252, 244);
+      }
+
+      .bookmark-nav__link {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: auto;
+        height: auto;
+        min-height: 44px;
+        padding: 0 10px;
+        box-sizing: border-box;
+        transform: none;
+      }
+
+      .bookmark-nav__link + .bookmark-nav__link {
+        margin-left: 0;
+      }
+
+      .bookmark-nav__link img {
+        display: none;
+      }
+
+      .bookmark-nav__link span {
+        position: static;
+        transform: none;
+        font-size: 13px;
+        text-decoration: underline;
+      }
+
+      .bookmark-nav__link:hover,
+      .bookmark-nav__link:focus-visible {
+        transform: none;
+      }
+    }
+
+    /* Reduced motion */
+    @media (prefers-reduced-motion: reduce) {
+      .bookmark-nav__link {
+        transition: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Header -->
+  <header class="story-header">
+    <img
+      class="story-header__decoration"
+      src="photos/6.png"
+      alt=""
+    >
+
+    <div class="story-header__content">
+      <h1 class="story-header__title">
+        <img
+          src="photos/54b69618-d7e5-46e6-b6f4-4b6186d2b252.png"
+          alt="A Letter Away"
+        >
+      </h1>
+    </div>
+  </header>
+
+  <!-- Navigation -->
+  <nav class="bookmark-nav" aria-label="Story sections">
+    <a class="bookmark-nav__link" href="#intro">
+      <img src="photos/7.1.png" alt="">
+      <span>Intro</span>
+    </a>
+
+    <a class="bookmark-nav__link" href="#memories">
+      <img src="photos/7.2.png" alt="">
+      <span>Memories</span>
+    </a>
+
+    <a class="bookmark-nav__link" href="#ending">
+      <img src="photos/7.3.png" alt="">
+      <span>Ending</span>
+    </a>
+  </nav>
+
+  <!-- Intro -->
+  <div id="intro" class="section-bookmark">
+    <img src="photos/7.1.png" alt="Bookmark1">
+    <span>Intro</span>
+  </div>
+
+  <p style="margin-top: -5%; margin-left: 11%;">
+    My father had a whole collection of stamps tucked away in a drawer.
+    <img
+      src="photos/de34ee4c-b50b-4c0d-9ce7-12bdb45eb2c3.png"
+      alt="stamp1"
+      style="width: 100px; position: relative; top: 30px;"
+    >
+    <img
+      src="photos/e14a6193-41ff-4179-9b0b-5cd60fe72987.png"
+      alt="stamp2"
+      style="width: 90px; position: relative; top: 20px;"
+    >
+    <img
+      src="photos/e14a6193-41ff-4179-9b0b-5cd60fe729871.png"
+      alt="stamp3"
+      style="width: 100px; position: relative; top: 35px;"
+    >
+    <img
+      src="photos/e14a6193-41ff-4179-9b0b-5cd60fe729872.png"
+      alt="stamp4"
+      style="width: 85px; position: relative; top: 50px;"
+    >
+    <img
+      src="photos/e14a6193-41ff-4179-9b0b-5cd60fe729873.png"
+      alt="stamp5"
+      style="width: 190px; position: relative; top: 30px;"
+    >
+  </p>
+
+  <p style="
+    margin-top: 10%;
+    margin-left: 27%;
+    rotate: 3deg;
+    background-image: url(photos/0dc7992a-019d-48dd-9f6e-0b531661129e.png);
+    background-repeat: no-repeat;
+    background-size: 55% auto;
+    padding: 50px;
+  ">
+    The pages were faintly yellow and slightly curled at the <sub>edges</sub>,<br>
+    as if someone had flipped through them many times before...
+  </p>
+
+  <p style="margin-top: 10%; margin-left: 20%;">
+    When I asked how life before the internet was,<br>
+    <em>he simply told me how much he liked the effort everyone put into things.</em>
+  </p>
+
+  <!-- Memories -->
+  <div id="memories" class="section-bookmark">
+    <img src="photos/7.2.png" alt="Bookmark2">
+    <span>Memories</span>
+  </div>
+
+  <p style="margin-top: 10%; margin-left: 45%;">
+    Writing letters was the main way to keep in touch with someone far away back then.<br>
+    My father wrote to college friends, family back home, and even pen pals he had never met in person.
+  </p>
+
+  <img
+    src="photos/590f560e-d3a2-4d2d-91eb-907aa048053c.png"
+    alt="letter1"
+    style="width: 88px; margin-left: 25%; margin-top: 10%;"
+  >
+  <img
+    src="photos/590f560e-d3a2-4d2d-91eb-907aa048053c1.png"
+    alt="letter2"
+    style="width: 95px;"
+  >
+  <img
+    src="photos/590f560e-d3a2-4d2d-91eb-907aa048053c2.png"
+    alt="letter3"
+    style="width: 100px;"
+  >
+
+  <p style="margin-top: 2%; margin-left: 16%;">
+    It wasn't convenient,
+    but there was a kind of warmth in it.
+  </p>
+
+  <p style="margin-top: 15%; margin-left: 31%;">
+    He waited for <b>forever</b> wondering if the other person received the letter, and then he'd wait all over again,<br>
+    wondering when a reply would finally make its way into his mailbox.
+  </p>
+
+  <img
+    src="photos/e14ecc80-565c-4962-978e-cc1385213013.png"
+    alt="mailbox"
+    style="width: 100px; margin-left: 85%;"
+  >
+
+  <p style="
+    margin-top: 15%;
+    margin-left: 25%;
+    background-image: url(photos/1.png);
+    width: 670px;
+    background-repeat: no-repeat;
+    background-size: 55% auto;
+    padding: 80px;
+  ">
+    He remembers how every letter felt a little bit different<br>
+    ...
+  </p>
+
+  <!-- Ink and handwriting -->
+  <p style="margin-top: 10%; margin-left: 59%;">
+    People used different types of paper<br>
+    and different
+    <b style="color: rgb(34, 225, 161); font-size: 25px;">c</b><b style="color: rgb(143, 79, 183); font-size: 22px;">o</b><b style="color: rgb(255, 165, 75); font-size: 26px;">l</b><b style="color: rgb(144, 224, 255); font-size: 25px;">o</b><b style="color: rgb(69, 209, 38); font-size: 27px;">r</b><b style="color: rgb(236, 101, 155); font-size: 24px;">s</b>
+    of ink.
+  </p>
+
+  <p style="margin-top: 10%; margin-left: 20%;">
+    Everyone had their own handwriting,<br>
+    <b style="font-family: 'Segoe Script';">𝓈ℴ𝓂ℯ 𝒻𝒶𝓃𝒸𝓎 𝓌𝒾𝓉𝒽 𝒸𝓊𝓇𝓁𝓈 ℴ𝓃 𝓁ℯ𝓉𝓉ℯ𝓇𝓈,</b><br>
+    <b style="font-family: 'Courier New';">and some so neat that they almost looked like they were printed.</b>
+  </p>
+
+  <!-- Traces of travel -->
+  <p style="
+    margin-top: 10%;
+    margin-left: 33%;
+    background-image: url(photos/3.png);
+    width: 730px;
+    background-repeat: no-repeat;
+    background-size: 55% auto;
+    padding: 150px 0 130px 80px;
+  ">
+    Even the envelopes had traces of their journey<br>
+    <small>creases</small>, <small>stamps</small>, and <small>little marks</small><br>
+    from all the places they had been.
+  </p>
+
+  <img
+    src="photos/7094ad93-6a6a-4618-9cb5-55455d498928.png"
+    alt="traces"
+    style="width: 450px; margin-left: 45%;"
+  >
+
+  <p style="margin-left: 24%;">
+    It was like opening a present.
+  </p>
+
+  <img
+    src="photos/5.png"
+    alt="ribbon"
+    style="width: 88px; margin-left: 20%; margin-top: 0;"
+  >
+
+  <p style="margin-top: 20%; margin-left: 40%;">
+    The thought that someone who cared<br>
+    had taken the time to think about what to say and write down words from the bottom of their heart was <em><b>special</b></em>.
+  </p>
+
+  <p style="
+    margin-top: 20%;
+    margin-left: 26%;
+    background-image: url(photos/2.png);
+    background-repeat: no-repeat;
+    background-size: 47% auto;
+    padding: 60px;
+  ">
+    <b>Knowing that people were also waiting for the letter,<br>
+    no matter how far apart they were,<br>
+    made them feel close to each other.</b>
+  </p>
+
+  <!-- Ending -->
+  <div id="ending" class="section-bookmark">
+    <img src="photos/7.3.png" alt="Bookmark3">
+    <span>Ending</span>
+  </div>
+
+  <p style="margin-top: 20%; margin-left: 36%;">
+    <i>“It's not like that now,”</i> he says,<br>
+    <i>“Yeah, it's easy to get in touch, but it's not the same.”</i>
+  </p>
+
+  <p style="
+    margin-top: 20%;
+    margin-left: 10%;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 14.5px;
+    background-image: url(photos/4.png);
+    width: 1300px;
+    background-repeat: no-repeat;
+    background-size: 55% auto;
+    padding: 118px 0 130px 40px;
+  ">
+    With text messages, phone calls, and video chats,
+    we can interact directly with anyone we want to reach.
+  </p>
+
+  <p style="margin-top: 5%; margin-left: 31%;">
+    Everything is much faster and easier now.
+  </p>
+
+  <p style="color: #464645; margin-top: 0; margin-left: 43%;">
+    But maybe because everything is just so easy that some of that sincere feeling is lost.
+  </p>
+
+  <p style="margin-top: 20%; margin-left: 6%;">
+    My father still enjoys the convenience the Internet brings, but he feels nostalgic for a time<br>
+    when people had something to look forward to and something to remember.
+  </p>
+
+  <!-- Envelope: preserve the spacing inside pre -->
+  <a
+    class="envelope-link"
+    href="storyteller1.html"
+    aria-label="Open the letter and meet the storyteller"
+    title="Who am I?"
+  >
+    <pre>
+      .--——--——--------,.
+      ``-.          ,-´ |
+      |   ``-.   ,-´    |
+      |       `-´       |
+      |  click to open  |
+      '---------——--——--'
+    </pre>
+  </a>
+
+</body>
+</html>
